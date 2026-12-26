@@ -1,23 +1,22 @@
-/* RODAXI — Vaporwave Roblox-inspired community interface. */
-const app=document.querySelector('#app');
-const games=[['Neon City','Social hangout','✦'],['Skybound','Adventure','⬡'],['Pixel Plaza','Roleplay','▦']];
-const A=(label,route,cls)=>'<a class="'+(cls||'')+'" href="#'+route+'">'+label+'</a>';
-const head=(k,t,d)=>'<div class="page-head"><p class="eyebrow">'+k+'</p><h1>'+t+'</h1><p class="muted">'+(d||'')+'</p></div>';
-const panel=(s)=>'<section class="panel">'+s+'</section>';
-function home(){return '<section class="welcome"><div class="welcome-copy"><p class="eyebrow">✦ YOUR WORLD. YOUR ADVENTURE. ✦</p><h1>Welcome to <span>RODAXI</span></h1><p class="intro">Play, create, and explore amazing experiences with friends. Your next world is waiting.</p><div class="welcome-actions">'+A('Explore Games ↗','games','button primary')+A('Join RODAXI','signup','button secondary')+'</div></div><div class="hero-art"><div class="sun"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="cube">R</div><div class="spark spark-one">✦</div><div class="spark spark-two">✧</div></div><div class="hero-label">A NEW DIMENSION OF PLAY</div></section><section class="section"><div class="section-heading"><div><p class="eyebrow">DISCOVER YOUR NEXT OBSESSION</p><h2>Featured Games</h2></div>'+A('See all games →','games')+'</div>'+gameCards()+'</section><section class="section community"><div><p class="eyebrow">MAKE SOMETHING UNFORGETTABLE</p><h2>Find your people. Build your world.</h2><p>Meet players, express your style, and bring your ideas to life.</p></div>'+A('Get started ↗','signup','button primary')+'</section>';}
-function gameCards(){return '<div class="tile-grid">'+games.map(g=>'<article class="tile"><div class="tile-art">'+g[2]+'</div><h3>'+g[0]+'</h3><p>'+g[1]+'</p><small>Coming soon</small></article>').join('')+'</div>';}
-function gamesPage(){return head('DISCOVER','Games','Find your next favorite experience.')+'<div class="toolbar"><input id="game-search" placeholder="Search games…"><button class="action" data-search="game-search">Search</button></div>'+gameCards();}
-function catalog(){return head('AVATAR SHOP','Catalog','Browse avatar items and customize your look.')+panel('<div class="empty-icon">◇</div><h2>Catalog is being prepared</h2><p class="muted">Hats, faces, clothing and accessories will appear here after the item system is connected.</p>');}
-function develop(){return head('CREATOR HUB','Create on RODAXI','Build experiences and share them with the community.')+panel('<h2>Your creations</h2><p class="muted">The creator dashboard, publishing and editing tools will be added in a later phase.</p><button class="action" disabled>Create experience — coming soon</button>');}
-function auth(signup){return head(signup?'JOIN THE COMMUNITY':'WELCOME BACK',signup?'Create your account':'Log in to RODAXI',signup?'Pick a username and password to join.':'Log in to continue your RODAXI adventure.')+panel('<form class="stack-form" id="auth-form" data-auth="'+(signup?'register':'login')+'"><label>Username<input name="username" autocomplete="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" placeholder="Your username"></label><label>Password<input name="password" type="password" autocomplete="'+(signup?'new-password':'current-password')+'" required minlength="'+(signup?'10':'1')+'" maxlength="128" placeholder="'+(signup?'At least 10 characters':'Your password')+'"></label><button class="action" type="submit">'+(signup?'Create account':'Log in')+'</button><p class="form-note">Use a unique password. RODAXI will never display it.</p><p class="form-status" id="auth-status" role="status" aria-live="polite"></p></form>')+'<p class="center muted">'+(signup?'Already registered? '+A('Log in','login'):'New here? '+A('Create an account','signup'))+'</p>';}
-function profile(){return head('PLAYER PROFILE','Your profile','Your public profile will show your avatar, bio, friends and creations.')+panel('<div class="profile-row"><div class="avatar-placeholder">R</div><div><h2>RODAXI Player</h2><p class="muted">@username</p><p class="muted">Add a bio when profiles are enabled.</p></div></div><div class="stats"><a href="#friends"><b>0</b><span>Friends</span></a><a href="#followers"><b>0</b><span>Followers</span></a><a href="#followers"><b>0</b><span>Following</span></a></div>')+panel('<h3>About</h3><p class="muted">No profile details yet.</p>')+panel('<h3>Creations</h3><p class="muted">Published experiences will appear here.</p>');}
-function people(){return head('YOUR COMMUNITY','Friends & Followers','Connect with other RODAXI players.')+panel('<div class="empty-icon">♧</div><h2>No players to show yet</h2><p class="muted">Player connections will appear here once social features are online.</p>');}
-function avatar(){return head('AVATAR EDITOR','Customize your avatar','Choose your look with items from the RODAXI catalog.')+panel('<div class="avatar-stage"><div class="avatar-placeholder large">R</div></div><p class="muted center">Avatar editor and saved outfits are coming soon.</p>');}
-function search(){return head('EXPLORE RODAXI','Search','Find players, games and catalog items.')+'<form class="toolbar" id="global-search"><input name="q" placeholder="Search RODAXI…"><button class="action">Search</button></form><div id="search-result" class="panel muted">Search will be connected to live RODAXI data.</div>';}
-function settings(){return head('YOUR ACCOUNT','Settings','Manage your account preferences and privacy.')+panel('<h2>Account settings</h2><p class="muted">Profile privacy, password changes and account controls will be available here.</p>')+panel('<h2>Appearance</h2><p class="muted">Vaporwave is the current RODAXI site theme.</p>');}
-function moderation(){return head('SAFETY CENTER','Moderation','Tools for keeping the community safe.')+panel('<h2>Moderation tools</h2><p class="muted">Reports, review queues and moderator permissions require secure server-side roles. No moderation actions are active yet.</p>');}
-const views={home,games:gamesPage,catalog,develop,login:()=>auth(false),signup:()=>auth(true),profile,friends:people,followers:people,avatar,search,settings,moderation};
-function render(){let route=location.hash.slice(1).split('?')[0]||'home';if(!views[route])route='home';app.innerHTML=views[route]();document.querySelectorAll('.main-nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+route));}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-search]');if(b){const v=document.getElementById(b.dataset.search).value.trim();alert(v?'Search for '+v+' will be connected to live data.':'Enter a search term.');}});
-document.addEventListener('submit',async e=>{if(e.target.matches('#auth-form')){e.preventDefault();const form=e.target;const status=document.getElementById('auth-status');const button=form.querySelector('button[type="submit"]');button.disabled=true;status.textContent='Connecting securely…';try{const response=await fetch('/api/auth/'+form.dataset.auth,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({username:form.username.value,password:form.password.value})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Unable to sign in.');status.textContent='Success! Welcome, '+data.user.username+'.';location.hash='profile';}catch(err){status.textContent=err.message==='Failed to fetch'?'The account API is not connected to this website yet.':err.message;}finally{button.disabled=false;}}if(e.target.id==='global-search'){e.preventDefault();const q=new FormData(e.target).get('q');document.getElementById('search-result').textContent=q?'Search for “'+q+'” will work when live data is connected.':'Enter something to search.';}});
-window.addEventListener('hashchange',render);render();
+const search = document.getElementById('search');
+const cards = [...document.querySelectorAll('.game-card')];
+const filters = [...document.querySelectorAll('.filter')];
+let activeFilter = 'all';
+function updateCards() {
+  const query = search.value.trim().toLowerCase();
+  let visible = 0;
+  cards.forEach(card => {
+    const matchesCategory = activeFilter === 'all' || card.dataset.category === activeFilter;
+    const matchesSearch = card.textContent.toLowerCase().includes(query);
+    const show = matchesCategory && matchesSearch;
+    card.hidden = !show;
+    if (show) visible++;
+  });
+  document.getElementById('emptyState').hidden = visible !== 0;
+}
+search.addEventListener('input', updateCards);
+filters.forEach(button => button.addEventListener('click', () => {
+  activeFilter = button.dataset.filter;
+  filters.forEach(item => item.classList.toggle('active', item === button));
+  updateCards();
+}));

@@ -1,1 +1,44 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#160d35"><meta name="description" content="RODAXI — play, create, and explore worlds with friends."><title>RODAXI</title><link rel="stylesheet" href="styles.css"></head><body><header class="topbar"><a class="brand" href="#home"><span class="brand-mark">R</span> RODAXI</a><nav class="main-nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#games">Games</a><a href="#catalog">Catalog</a><a href="#develop">Develop</a></nav><div class="account-nav"><a href="#login">Login</a><a class="signup" href="#signup">Sign Up</a></div></header><main id="app" tabindex="-1"></main><footer><span>© 2026 RODAXI</span><span>PLAY • CREATE • EXPLORE</span></footer><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add('imv-theme-pending')</script><style>html.imv-theme-pending{background:#090b16}html.imv-theme-pending body{visibility:hidden}</style>
+
+<meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="InfinityMetaVerse">
+<meta property="og:title" content="InfinityMetaVerse">
+<meta property="og:description" content="Play games and connect with friends in InfinityMetaVerse.">
+<meta property="og:image" content="https://infinitymetaverse.xxmilocatsxx.workers.dev/assets/imv-logo.svg?v=20261224-logo-fix">
+<meta property="og:image:alt" content="InfinityMetaVerse original logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://infinitymetaverse.xxmilocatsxx.workers.dev/assets/imv-logo.svg?v=20261224-logo-fix"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
+<meta name="description" content="Play games and connect with friends in InfinityMetaVerse.">
+<title>Home — InfinityMetaVerse</title>
+<link rel="stylesheet" href="style.css?v=20261224-desktop-text"><link rel="stylesheet" href="roblox-2025.css?v=1"><link rel="stylesheet" href="discover-home.css?v=20261224-home-games"><link rel="stylesheet" href="roblox-2013.css?v=20161222">
+</head>
+<body class="discover-page home-rebuild">
+<header class="topbar home-topbar" id="top">
+<a class="brand" href="index.html"><img class="brand-logo" src="/assets/imv-logo.svg?v=20261224-logo-fix" alt="InfinityMetaVerse"><span class="brand-word">Home</span></a>
+<div class="top-search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search" aria-label="Search games and players"></div>
+<div class="top-actions">
+<a class="imv-balance" id="infBuxBalance" href="catalog.html" hidden aria-label="Your InfBux balance"><span class="imv-balance-icon">◆</span><span id="infBuxAmount">0</span></a>
+<a class="header-icon" href="social.html" aria-label="Notifications">♟</a>
+<div class="settings-wrap"><button class="settings-button" id="settingsButton" type="button" aria-label="More options" aria-expanded="false">•••</button><div class="settings-menu" id="settingsMenu" hidden><a href="account.html">My profile</a><a href="avatar.html">Avatar</a><a href="catalog.html">Catalog</a><a href="premium.html">Premium</a><button type="button" id="settingsLogout">Log out</button></div></div>
+</div>
+</header>
+<aside class="home-sidebar" aria-label="Main menu"><p class="home-sidebar-label">DISCOVER</p><a class="selected" href="index.html"><span>⌂</span> Home</a><a href="#moreGames"><span>▦</span> Games</a><a href="players.html"><span>♧</span> Players</a><a href="communities.html"><span>▣</span> Communities</a><div class="home-sidebar-divider"></div><p class="home-sidebar-label">YOUR WORLD</p><a href="avatar.html"><span>♙</span> Avatar</a><a href="account.html"><span>◉</span> Profile</a><a href="social.html"><span>▤</span> Chat</a></aside>
+<main class="main-content home-content">
+<section class="home-player" aria-label="Your profile"><div class="headshot-wrap own-headshot"><a class="headshot" id="ownHeadshot" href="account.html">?</a><span class="presence-dot" id="ownPresence" title="Online"></span></div><div class="own-player-info"><div class="displayname-line"><a class="own-displayname" id="ownDisplayname" href="account.html">Loading profile…</a><span class="name-badges" id="ownNameBadges"></span></div><a class="own-username" id="ownUsername" href="account.html"></a></div></section>
+<section class="home-section" id="friends"><div class="home-section-heading"><h2 id="friendsHeading">Friends</h2><a href="social.html?type=friends">→</a></div><div class="friend-strip" id="friendList"><a class="add-friend-card" href="players.html"><span class="add-friend-icon">♟+</span><span>Add Friends</span></a><p class="home-loading">Loading friends…</p></div></section>
+<section class="home-section" id="continue"><div class="home-section-heading"><h2>Continue Playing</h2><a href="#moreGames">→</a></div><div class="home-game-strip" id="gameGrid"><p class="home-loading">Loading games…</p></div></section>
+<section class="home-section" id="roleplay"><div class="home-section-heading"><h2>Real World Roleplay</h2><a href="#roleplay">→</a></div><div class="home-game-strip" id="roleplayGrid"><p class="home-loading">Loading games…</p></div></section>
+<section class="home-section" id="moreGames"><div class="home-section-heading"><h2>More Games</h2><a href="#moreGames">→</a></div><div class="home-game-strip" id="moreGamesGrid"><p class="home-loading">Loading games…</p></div></section>
+<section class="home-section" id="popular"><div class="home-section-heading"><h2>Popular experiences</h2><a href="#moreGames">→</a></div><div class="home-game-strip" id="popularGrid"><p class="home-loading">Loading games…</p></div></section>
+<footer class="home-footer"><span>InfinityMetaVerse</span><a class="back-top" href="#top">Back to top ↑</a></footer>
+</main>
+<nav class="mobile-bottom-nav" aria-label="Main navigation">
+<a class="active" href="index.html"><span>⌂</span><small>Home</small></a><a href="#moreGames"><span>▷</span><small>Games</small></a><a href="account.html"><span class="nav-avatar" id="navAvatar">?</span><small>Profile</small></a><a href="social.html"><span>▤</span><small>Chat</small></a><a href="players.html"><span>•••</span><small>More</small></a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="auth.js?v=20261224-home-profile-theme"></script><script src="discover-home.js?v=20261224-continue-played"></script><script src="deployment-notice.js?v=20261224-home-menu-games-v3"></script>
+</body></html>
