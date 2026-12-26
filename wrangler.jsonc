@@ -2,5 +2,12 @@
   "name": "rodaxi",
   "main": "worker.js",
   "compatibility_date": "2026-12-26",
-  "previews": {}
+  "previews": {},
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "rodaxi-db",
+      "database_id": "62469f12-a94f-415b-8a6d-6e335680da85"
+    }
+  ]
 }
