@@ -105,6 +105,7 @@ export default {
       }
       return json({ error: "Not found." }, 404);
     } catch (error) {
+      console.error("RODAXI API ERROR:", error?.stack || error);
       return json({ error: "The request could not be completed. Check the RODAXI database setup." }, 500);
     }
   }
