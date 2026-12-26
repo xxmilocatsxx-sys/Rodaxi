@@ -19,3 +19,9 @@ CREATE TABLE IF NOT EXISTS sessions (
 
 CREATE INDEX IF NOT EXISTS idx_sessions_user_id ON sessions(user_id);
 CREATE INDEX IF NOT EXISTS idx_sessions_expiry ON sessions(expires_at);
+
+CREATE TABLE IF NOT EXISTS user_avatar_settings (
+  user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  rig TEXT NOT NULL CHECK (rig IN ('man', 'woman')),
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
