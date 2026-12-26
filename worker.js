@@ -40,10 +40,15 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith("/api/")) return new Response(SITE_HTML, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
-    if (request.method !== "POST" && !(["/api/auth/me", "/api/avatar"].includes(url.pathname) && request.method === "GET")) {
+    if (request.method !== "POST" && !(["/api/auth/me", "/api/avatar", "/api/health/db"].includes(url.pathname) && request.method === "GET")) {
       return json({ error: "Method not allowed." }, 405, { Allow: "GET, POST" });
     }
     try {
+      if (url.pathname === "/api/health/db" && request.method === "GET") {
+        if (!env.DB) return json({ ok: false, code: "DB_BINDING_MISSING", message: "The DB binding is not available in this deployment." }, 503);
+        const result = await env.DB.prepare("SELECT COUNT(*) AS total_users FROM users").first();
+        return json({ ok: true, database: "connected", totalUsers: Number(result?.total_users ?? 0) });
+      }
       if (url.pathname === "/api/avatar" && (request.method === "GET" || request.method === "POST")) {
         const user = await readUser(request, env);
         if (!user) return json({ error: "Please log in to save your avatar." }, 401);
