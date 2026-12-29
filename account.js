@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const API = 'https://infinitymetaverse-api.xxmilocatsxx.workers.dev';
+  const API = '';
   const byId = id => document.getElementById(id);
   const form = byId('profileForm');
   const status = byId('accountStatus');
