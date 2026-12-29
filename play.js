@@ -103,7 +103,7 @@ async function sendGameHeartbeat(){
   }catch(error){console.warn('InfBux balance could not be updated:',error)}
 }
 fetch('/api/wallet',{credentials:'include'})
-  .then(r=>r.json()).then(data=>{if(walletLabel && /^\\d+$/.test(String(data.balance))) walletLabel.textContent=formatInfBux(data.balance)})
+  .then(r=>r.json()).then(data=>{if(walletLabel && /^\d+$/.test(String(data.balance))) walletLabel.textContent=formatInfBux(data.balance)})
   .catch(error=>console.warn('InfBux balance could not be loaded:',error));
 setInterval(sendGameHeartbeat,15000);
 document.addEventListener('visibilitychange',sendGameHeartbeat);
