@@ -1,7 +1,8 @@
 const ALLOWED_ORIGINS = new Set([
   "https://infinitymetaverse.xxmilocatsxx.workers.dev",
   "https://infinitymetaverse.pages.dev",
-  "https://infinitymetaverses.pages.dev"
+  "https://infinitymetaverses.pages.dev",
+  "https://rodaxi.rodaxi.workers.dev"
 ]);
 
 function isAllowedOrigin(origin) {
@@ -368,10 +369,10 @@ async function autoVerifyEligibleUsers(env) {
     const followings = Number(candidate.followings || 0);
     const balanceText = String(candidate.balance ?? "0");
     let hasEnoughInfBux = false;
-    if (/^\\d+$/.test(balanceText)) {
+    if (/^\d+$/.test(balanceText)) {
       try { hasEnoughInfBux = BigInt(balanceText) >= 6000000000n; } catch {}
     }
-    if (followers >= 200 || followings >= 4000 || hasEnoughInfBux) {
+    if (followers >= 200 && followings >= 4000 && hasEnoughInfBux) {
       await env.DB.prepare(
         "UPDATE users SET is_verified = 1 WHERE id = ? AND is_verified = 0"
       ).bind(candidate.id).run();
