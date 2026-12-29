@@ -1,4 +1,4 @@
-name: Build InfinityMetaVerse Android APK
+name: Build RODAXI Android APK
 
 on:
   workflow_dispatch:
@@ -43,19 +43,19 @@ jobs:
           test -x "$AAPT"
           "$APKSIGNER" verify --verbose "$APK"
           "$AAPT" dump badging "$APK" | tee apk-metadata.txt
-          grep -q "package: name='com.infinitymetaverse.app'" apk-metadata.txt
+          grep -q "package: name='com.rodaxi.app'" apk-metadata.txt
           grep -q "sdkVersion:'23'" apk-metadata.txt
-          cp "$APK" InfinityMetaVerse.apk
-          sha256sum InfinityMetaVerse.apk > InfinityMetaVerse.apk.sha256
+          cp "$APK" RODAXI.apk
+          sha256sum RODAXI.apk > RODAXI.apk.sha256
           printf '\nBuild checks passed.\n' >> apk-metadata.txt
 
       - name: Upload verified APK
         uses: actions/upload-artifact@v4
         with:
-          name: InfinityMetaVerse-Verified-Android-APK
+          name: RODAXI-Android-APK
           path: |
-            InfinityMetaVerse.apk
-            InfinityMetaVerse.apk.sha256
+            RODAXI.apk
+            RODAXI.apk.sha256
             apk-metadata.txt
           if-no-files-found: error
           retention-days: 30
