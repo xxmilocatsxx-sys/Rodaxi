@@ -39,8 +39,9 @@ function card(game){
  const cat=String(game.category||'other').toLowerCase();
  const art=game.thumbnail_url?'<img src="'+esc(game.thumbnail_url)+'" alt="">':'<span class="games-art-icon" aria-hidden="true">'+(icons[cat]||icons.other)+'</span>';
  const playable=Boolean(game.launch_path);
- const href=playable?esc(game.launch_path):'#';
- return '<article class="games-card" data-category="'+esc(cat)+'" data-search="'+esc((game.title||'')+' '+(game.description||'')+' '+cat).toLowerCase()+'"><a class="games-card-link'+(playable?'':' unavailable')+'" href="'+href+'"'+(playable?'':' aria-disabled="true"')+'><div class="games-art">'+art+'<span class="games-art-tag">'+esc(cat)+'</span></div><div class="games-card-info"><h2>'+title+'</h2><p>'+description+'</p><span class="games-play-label">'+(playable?'Play experience':'Coming soon')+'</span></div></a></article>';
+ const content='<div class="games-art">'+art+'<span class="games-art-tag">'+esc(cat)+'</span></div><div class="games-card-info"><h2>'+title+'</h2><p>'+description+'</p><span class="games-play-label">'+(playable?'Play experience':'Coming soon')+'</span></div>';
+ const surface=playable?'<a class="games-card-link" href="'+esc(game.launch_path)+'">'+content+'</a>':'<div class="games-card-link unavailable" aria-label="'+title+' — coming soon">'+content+'</div>';
+ return '<article class="games-card" data-category="'+esc(cat)+'" data-search="'+esc((game.title||'')+' '+(game.description||'')+' '+cat).toLowerCase()+'">'+surface+'</article>';
 }
 function render(){
  const q=search.value.trim().toLowerCase();
@@ -58,7 +59,7 @@ async function load(){
   const data=await response.json();
   if(!response.ok)throw new Error(data.error||'Could not load games.');
   games=Array.isArray(data.games)?data.games:[];
-  grid.innerHTML=games.length?games.map(card).join(''):'<div class="games-loading">No published games yet. Check back as creators add experiences.</div>';
+  grid.innerHTML=games.map(card).join('');
   render();
  }catch(error){
   grid.innerHTML='<div class="games-loading games-error">Games could not be loaded right now. Please try again later.</div>';
