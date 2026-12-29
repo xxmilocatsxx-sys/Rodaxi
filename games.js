@@ -20,7 +20,7 @@
   }
   search.addEventListener('input', update);
   // Save each playable game to the signed-in player's local Continue list.
-  fetch('https://infinitymetaverse-api.xxmilocatsxx.workers.dev/api/me',{credentials:'include'})
+  fetch('/api/me',{credentials:'include'})
     .then(r=>r.ok?r.json():null).then(data=>{
       const username=String(data?.user?.username||'guest').toLowerCase();
       cards.forEach(card=>{

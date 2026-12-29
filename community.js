@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const API='https://infinitymetaverse-api.xxmilocatsxx.workers.dev';
+const API='';
 const id=new URLSearchParams(location.search).get('id');
 const root=document.getElementById('communityDetail');
 const msg=document.getElementById('communityMessage');

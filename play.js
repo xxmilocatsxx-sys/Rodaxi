@@ -63,11 +63,11 @@ function makePlayerAvatar(rawConfig={}) {
 makePlayerAvatar();
 (async()=>{
   try {
-    const meResponse=await fetch('https://infinitymetaverse-api.xxmilocatsxx.workers.dev/api/me',{credentials:'include'});
+    const meResponse=await fetch('/api/me',{credentials:'include'});
     const meData=await meResponse.json();
     const me=meData.user;
     if(!me?.public_id) return;
-    const profileResponse=await fetch('https://infinitymetaverse-api.xxmilocatsxx.workers.dev/api/users/'+encodeURIComponent(me.public_id)+'/profile',{credentials:'include'});
+    const profileResponse=await fetch('/api/users/'+encodeURIComponent(me.public_id)+'/profile',{credentials:'include'});
     if(!profileResponse.ok) throw new Error('Could not load your saved avatar.');
     const profileData=await profileResponse.json();
     if(profileData.player?.avatar_config) { const saved=typeof profileData.player.avatar_config==='string'?JSON.parse(profileData.player.avatar_config):profileData.player.avatar_config; makePlayerAvatar(String(me.username||'').toLowerCase()==='chatgpt'?{...saved,bodyStyle:'woman',hairStyle:'catgirl-long',hairColor:'#7b4bc4',shirtColor:'#9b72df',pantsColor:'#7b4bc4',pantsStyle:'shorts'}:saved); }
@@ -94,7 +94,7 @@ const walletLabel=document.getElementById('infBuxBalance');
 async function sendGameHeartbeat(){
   const active=document.visibilityState==='visible' && lastInputAt>0 && Date.now()-lastInputAt<35000;
   try{
-    const response=await fetch('https://infinitymetaverse-api.xxmilocatsxx.workers.dev/api/game-session',{
+    const response=await fetch('/api/game-session',{
       method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({active})
     });
@@ -102,8 +102,8 @@ async function sendGameHeartbeat(){
     if(response.ok && walletLabel) walletLabel.textContent=formatInfBux(data.balance||0);
   }catch(error){console.warn('InfBux balance could not be updated:',error)}
 }
-fetch('https://infinitymetaverse-api.xxmilocatsxx.workers.dev/api/wallet',{credentials:'include'})
-  .then(r=>r.json()).then(data=>{if(walletLabel && /^\\d+$/.test(String(data.balance))) walletLabel.textContent=formatInfBux(data.balance)})
+fetch('/api/wallet',{credentials:'include'})
+  .then(r=>r.json()).then(data=>{if(walletLabel && /^\d+$/.test(String(data.balance))) walletLabel.textContent=formatInfBux(data.balance)})
   .catch(error=>console.warn('InfBux balance could not be loaded:',error));
 setInterval(sendGameHeartbeat,15000);
 document.addEventListener('visibilitychange',sendGameHeartbeat);

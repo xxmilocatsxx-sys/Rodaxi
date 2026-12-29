@@ -1,6 +1,15 @@
+const API_ORIGIN = "https://infinitymetaverse-api.xxmilocatsxx.workers.dev";
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // Keep API requests on the RODAXI origin so browser session cookies
+    // remain first-party instead of depending on third-party cookie access.
+    if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
+      const upstreamUrl = new URL(url.pathname + url.search, API_ORIGIN);
+      return fetch(new Request(upstreamUrl.toString(), request));
+    }
 
     // Keep the canonical public profile URL in the browser while serving
     // the existing profile application document.

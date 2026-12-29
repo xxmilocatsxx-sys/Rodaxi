@@ -1,7 +1,8 @@
 const ALLOWED_ORIGINS = new Set([
   "https://infinitymetaverse.xxmilocatsxx.workers.dev",
   "https://infinitymetaverse.pages.dev",
-  "https://infinitymetaverses.pages.dev"
+  "https://infinitymetaverses.pages.dev",
+  "https://rodaxi.rodaxi.workers.dev"
 ]);
 
 function isAllowedOrigin(origin) {
@@ -368,10 +369,10 @@ async function autoVerifyEligibleUsers(env) {
     const followings = Number(candidate.followings || 0);
     const balanceText = String(candidate.balance ?? "0");
     let hasEnoughInfBux = false;
-    if (/^\\d+$/.test(balanceText)) {
+    if (/^\d+$/.test(balanceText)) {
       try { hasEnoughInfBux = BigInt(balanceText) >= 6000000000n; } catch {}
     }
-    if (followers >= 200 || followings >= 4000 || hasEnoughInfBux) {
+    if (followers >= 200 && followings >= 4000 && hasEnoughInfBux) {
       await env.DB.prepare(
         "UPDATE users SET is_verified = 1 WHERE id = ? AND is_verified = 0"
       ).bind(candidate.id).run();
@@ -1289,6 +1290,39 @@ export default {
     }
 
 
+
+    if (request.method === "POST" && url.pathname === "/api/admin/testing-badges") {
+      const admin = await currentUser(request, env);
+      const allowedAdmin = admin && admin.is_admin === 1 &&
+        ["marrlow", "buildercat"].includes(String(admin.username || "").toLowerCase());
+      if (!allowedAdmin) return json({ error: "Only Marrlow and BuilderCat administrators can manage testing badges." }, 403, headers);
+      const body = await bodyJson(request);
+      const publicId = Number(body?.public_id);
+      const badgeKey = String(body?.badge_key || "");
+      if (!Number.isSafeInteger(publicId) || publicId < 0) {
+        return json({ error: "Enter a valid public player ID." }, 400, headers);
+      }
+      if (!["roblox_plus", "forever_premium"].includes(badgeKey) || typeof body?.grant !== "boolean") {
+        return json({ error: "Choose a valid testing badge and grant or revoke action." }, 400, headers);
+      }
+      const target = await env.DB.prepare(
+        "SELECT id FROM users WHERE public_id = ? AND is_terminated = 0 AND is_permanently_banned = 0 LIMIT 1"
+      ).bind(publicId).first();
+      if (!target) return json({ error: "Player not found or account is unavailable." }, 404, headers);
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS user_testing_badges (user_id TEXT NOT NULL, badge_key TEXT NOT NULL CHECK (badge_key IN ('roblox_plus', 'forever_premium')), granted_at INTEGER NOT NULL, granted_by TEXT NOT NULL, PRIMARY KEY (user_id, badge_key))").run();
+      if (body.grant) {
+        await env.DB.prepare(
+          "INSERT INTO user_testing_badges (user_id, badge_key, granted_at, granted_by) VALUES (?, ?, ?, ?) ON CONFLICT(user_id, badge_key) DO NOTHING"
+        ).bind(target.id, badgeKey, Math.floor(Date.now() / 1000), admin.id).run();
+      } else {
+        await env.DB.prepare("DELETE FROM user_testing_badges WHERE user_id = ? AND badge_key = ?")
+          .bind(target.id, badgeKey).run();
+      }
+      await env.DB.prepare(
+        "INSERT INTO moderation_logs (id, actor_id, target_id, action, reason, created_at) VALUES (?, ?, ?, ?, ?, ?)"
+      ).bind(randomHex(16), admin.id, target.id, body.grant ? "testing_badge_grant" : "testing_badge_revoke", badgeKey, Math.floor(Date.now() / 1000)).run();
+      return json({ ok: true, public_id: publicId, badge_key: badgeKey, granted: body.grant }, 200, headers);
+    }
 
     if (request.method === "POST" && url.pathname === "/api/admin/badges") {
       const admin = await currentUser(request, env);

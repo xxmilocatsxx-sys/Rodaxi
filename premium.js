@@ -1,5 +1,5 @@
 (() => {
-const API='https://infinitymetaverse-api.xxmilocatsxx.workers.dev';
+const API='';
 const box=document.getElementById('premiumAdmin');
 const form=document.getElementById('premiumForm');
 const status=document.getElementById('premiumStatus');

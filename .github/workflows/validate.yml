@@ -1,4 +1,4 @@
-name: Validate InfinityMetaVerse
+name: Validate RODAXI
 on:
   push:
     branches: [main]
@@ -14,10 +14,12 @@ jobs:
           node-version: 22
       - name: Check JavaScript syntax
         run: |
-          node --check app.js
-          node --check auth.js
-          node --input-type=module --check < api/worker.js
-          node --input-type=module --check < play.js
+          set -e
+          for file in *.js api/*.js; do
+            [ -f "$file" ] || continue
+            echo "Checking $file"
+            node --input-type=module --check < "$file"
+          done
       - name: Check required site files
         run: |
           test -f index.html
@@ -25,20 +27,18 @@ jobs:
           test -f play.html
           test -f play.css
           test -f play.js
-      - name: Validate D1 migration against existing auth tables
+          test -f site-worker.js
+          test -f migrations-v2/0001_fresh_schema.sql
+      - name: Validate active D1 schema migration
         run: |
           python - <<'PY'
           import sqlite3
           db = sqlite3.connect(":memory:")
           db.execute("PRAGMA foreign_keys = ON")
-          db.executescript("""
-          CREATE TABLE users (id TEXT PRIMARY KEY, username TEXT UNIQUE, email TEXT UNIQUE, password_hash TEXT);
-          CREATE TABLE sessions (token_hash TEXT PRIMARY KEY, user_id TEXT, expires_at INTEGER);
-          """)
-          with open("migrations/0001_platform.sql", encoding="utf-8") as f:
+          with open("migrations-v2/0001_fresh_schema.sql", encoding="utf-8") as f:
               db.executescript(f.read())
-          expected = {"profiles", "games", "friendships", "avatar_items", "inventory"}
+          expected = {"users", "sessions", "profiles", "games", "friendships", "follows", "avatar_items", "inventory", "imv_wallets", "moderation_logs"}
           actual = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
           assert expected <= actual, (expected - actual)
-          print("D1 migration validated.")
+          print("Active D1 schema migration validated.")
           PY

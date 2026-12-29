@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const API='https://infinitymetaverse-api.xxmilocatsxx.workers.dev';
+const API='';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const badge=kind=>kind==='verified'?'<span class="account-badge verified-badge" title="Verified"><img src="/assets/verified-badge.png?v=20261222-check" alt="Verified"></span>':'<span class="account-badge admin-label" title="Administrator"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="#050505" stroke="#fff" stroke-width="3"/><ellipse cx="32" cy="32" rx="31" ry="10" transform="rotate(-24 32 32)" fill="none" stroke="#fff" stroke-width="5"/></svg></span>';

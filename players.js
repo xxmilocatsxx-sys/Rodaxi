@@ -32,7 +32,7 @@ function formatInfBux(value) {
 }
 (() => {
   'use strict';
-  const API = 'https://infinitymetaverse-api.xxmilocatsxx.workers.dev';
+  const API = '';
   const grid = document.getElementById('playersGrid');
   const status = document.getElementById('playersStatus');
   const form = document.getElementById('playerSearch');
@@ -224,6 +224,7 @@ function formatInfBux(value) {
         fetch(API + '/api/profile-view', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ public_id: player.public_id }) }).catch(() => {});
       }
       const isAdminViewer = Number(viewer?.is_admin) === 1;
+      const isPremiumManager = isAdminViewer && ['marrlow', 'buildercat'].includes(String(viewer?.username || '').toLowerCase());
       const counts = social.counts || { friends: 0, followers: 0, following: 0 };
       const isOwnProfile = social.friend_status === 'self';
       const actions = isOwnProfile ? '' :
@@ -242,7 +243,9 @@ function formatInfBux(value) {
           : new Date(rawJoinDate);
       const joinDate = String(player.username || '').trim().toLowerCase() === 'lol'
         ? 'Test Account'
-        : 'Joined 01/01/2026';
+        : parsedJoinDate && !Number.isNaN(parsedJoinDate.getTime())
+          ? 'Joined ' + parsedJoinDate.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' })
+          : 'Join date unavailable';
       let socialLinks = player.social_links || [];
       if (typeof socialLinks === 'string') { try { socialLinks = JSON.parse(socialLinks || '[]'); } catch { socialLinks = []; } }
       const socialApps = { instagram:{label:'Instagram',base:'https://www.instagram.com/'}, youtube:{label:'YouTube',base:'https://www.youtube.com/@'}, tiktok:{label:'TikTok',base:'https://www.tiktok.com/@'}, x:{label:'X',base:'https://x.com/'}, twitch:{label:'Twitch',base:'https://www.twitch.tv/'} };
@@ -258,6 +261,7 @@ function formatInfBux(value) {
         (isOwnProfile && Number(player.is_verified) === 1 ? '<button type="button" data-self-action="unverify">Remove My Verified Badge</button>' : '') +
         (isOwnProfile ? '<button type="button" data-self-action="change_username">Change Username</button>' : '') +
         (isAdminViewer ? '<hr><button type="button" data-admin-action="toggle_tester">' + (Number(player.is_tester) === 1 ? 'Remove Tester' : 'Grant Tester') + '</button><button type="button" data-admin-action="grant_infbux">Grant InfBux</button><button type="button" data-admin-action="make_admin">Make Administrator</button><button type="button" data-admin-action="verify">Verify Account</button><button type="button" data-admin-action="unverify">Unverify Account</button><button type="button" data-admin-action="ban">Ban</button><button type="button" data-admin-action="terminate">Terminate</button><button type="button" class="danger-action" data-admin-action="permanently_terminate">Permanently Terminate</button><button type="button" class="danger-action" data-admin-action="permanently_ban">Permanently Ban</button><button type="button" data-admin-action="warn">Warn</button><button type="button" data-admin-action="reset_username">Reset Username</button>' : '') +
+        (isPremiumManager ? '<button type="button" data-admin-action="toggle_premium">' + (Number(player.is_premium) === 1 ? 'Revoke Premium' : 'Grant Premium') + '</button><button type="button" data-admin-action="toggle_roblox_plus">' + (Number(player.is_roblox_plus) === 1 ? 'Revoke Roblox Plus' : 'Grant Roblox Plus') + '</button><button type="button" data-admin-action="toggle_forever_premium">' + (Number(player.is_forever_premium) === 1 ? 'Revoke Forever Premium' : 'Grant Forever Premium') + '</button>' : '') +
         '</div></details></div>' +
         '<p>@' + escapeHtml(player.username) + '</p>' +
         (String(player.status || '').trim() ? '<p class="profile-public-status' + (String(player.username || '').toLowerCase() === 'hacker' ? ' hacker-glitch-status' : '') + '">&quot;' + escapeHtml(player.status) + '&quot;</p>' : '') +

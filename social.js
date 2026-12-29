@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const API='https://infinitymetaverse-api.xxmilocatsxx.workers.dev';
+const API='';
 const params=new URLSearchParams(location.search);
 const publicId=params.get('public_id');
 const type=params.get('type');
