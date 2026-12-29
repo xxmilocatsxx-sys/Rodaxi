@@ -32,7 +32,7 @@ function formatInfBux(value) {
 }
 (() => {
   'use strict';
-  const API = 'https://infinitymetaverse-api.xxmilocatsxx.workers.dev';
+  const API = '';
   const grid = document.getElementById('playersGrid');
   const status = document.getElementById('playersStatus');
   const form = document.getElementById('playerSearch');
