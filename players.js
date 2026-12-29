@@ -224,6 +224,7 @@ function formatInfBux(value) {
         fetch(API + '/api/profile-view', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ public_id: player.public_id }) }).catch(() => {});
       }
       const isAdminViewer = Number(viewer?.is_admin) === 1;
+      const isPremiumManager = isAdminViewer && ['marrlow', 'buildercat'].includes(String(viewer?.username || '').toLowerCase());
       const counts = social.counts || { friends: 0, followers: 0, following: 0 };
       const isOwnProfile = social.friend_status === 'self';
       const actions = isOwnProfile ? '' :
