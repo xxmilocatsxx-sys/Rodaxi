@@ -31,7 +31,7 @@ function formatInfBux(value) {
   return n.toLocaleString('en-US');
 }
 (() => {
-const API='https://infinitymetaverse-api.xxmilocatsxx.workers.dev';
+const API='';
 const grid=document.getElementById('catalogGrid'),status=document.getElementById('catalogStatus'),balance=document.getElementById('catalogBalance');
 let items=[],kind='all',owned=new Set();
 const icons={hat:'🧢',hair:'💇',clothing:'🧥',accessory:'🎒'};
