@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);\nconst menuButton=$('settingsButton'),menu=$('settingsMenu');\nif(menuButton&&menu){menuButton.addEventListener('click',()=>{const open=menu.hidden;menu.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));});document.addEventListener('click',event=>{if(!event.target.closest('.settings-wrap')){menu.hidden=true;menuButton.setAttribute('aria-expanded','false');}});}\nconst logout=$('settingsLogout');\nif(logout)logout.addEventListener('click',async()=>{logout.disabled=true;logout.textContent='Logging out…';try{const response=await fetch('/api/logout',{method:'POST',credentials:'include'});if(!response.ok)throw new Error('Logout failed');location.href='login.html';}catch(error){logout.disabled=false;logout.textContent='Log out';alert(error.message);}});
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const search=$('gameSearch'),grid=$('gameCatalog'),empty=$('gamesEmpty'),count=$('gamesCount');
 let games=[],category='all';
