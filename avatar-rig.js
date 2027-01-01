@@ -29,22 +29,35 @@ export function createAvatar(input={}) {
     const geo=round ? new THREE.BoxGeometry(w,h,d) : new THREE.BoxGeometry(w,h,d);
     const mesh=new THREE.Mesh(geo,m); mesh.position.set(x,y,z); mesh.castShadow=true; mesh.receiveShadow=true; parent.add(mesh); return mesh;
   };
-  // Classic R6 silhouette: rectangular head, torso, two arms and two legs.
+  // R15-inspired segmented rig: upper/lower torso, upper/lower arms,
+  // hands, upper/lower legs and feet are independent articulated parts.
+  const female=c.bodyStyle==='woman';
   const torso=new THREE.Group(); torso.position.y=1.95; root.add(torso);
-  box(torso,.92,.96,.46,0,-.43,0,shirt);
-  const head=new THREE.Group(); head.position.set(0,.18,0); torso.add(head);
+  const upperTorso=new THREE.Group(); upperTorso.position.y=-.12; torso.add(upperTorso);
+  const lowerTorso=new THREE.Group(); lowerTorso.position.y=-.66; torso.add(lowerTorso);
+  box(upperTorso,female?.84:.92,.62,.46,0,-.18,0,shirt);
+  box(lowerTorso,.78,.42,.43,0,-.70,0,shirt);
+  const head=new THREE.Group(); head.position.set(0,.22,0); torso.add(head);
   box(head,.82,.82,.72,0,.60,0,skin);
-  // Face is on the front (+Z), centered and aligned for every view.
   box(head,.105,.12,.025,-.19,.64,.374,dark);
   box(head,.105,.12,.025,.19,.64,.374,dark);
   box(head,.25,.035,.025,0,.40,.374,material('#985c55'));
   const arms=[], legs=[];
   for(const side of [-1,1]){
-    const arm=new THREE.Group(); arm.position.set(side*.62,-.08,0); torso.add(arm); arms.push(arm);
-    box(arm,.28,.92,.34,0,-.43,0,skin);
-    const leg=new THREE.Group(); leg.position.set(side*.23,1.04,0); root.add(leg); legs.push(leg);
-    box(leg,.36,.94,.38,0,-.46,0,c.pantsStyle==='shorts'?skin:pants);
-    box(leg,.38,.20,.50,0,-.99,.055,shoe);
+    const shoulder=new THREE.Group(); shoulder.position.set(side*(female?.56:.62),-.12,0); torso.add(shoulder); arms.push(shoulder);
+    box(shoulder,.28,.48,.34,0,-.22,0,shirt);
+    const elbow=new THREE.Group(); elbow.position.set(0,-.46,0); shoulder.add(elbow);
+    box(elbow,.27,.43,.33,0,-.20,0,shirt);
+    const hand=new THREE.Group(); hand.position.set(0,-.44,0); elbow.add(hand);
+    box(hand,.25,.22,.29,0,-.10,.01,skin);
+    shoulder.userData.elbow=elbow;
+    const hip=new THREE.Group(); hip.position.set(side*.22,-.90,0); root.add(hip); legs.push(hip);
+    box(hip,.35,.48,.37,0,-.22,0,pants);
+    const knee=new THREE.Group(); knee.position.set(0,-.47,0); hip.add(knee);
+    box(knee,.34,.43,.37,0,-.20,0,pants);
+    const foot=new THREE.Group(); foot.position.set(0,-.43,.06); knee.add(foot);
+    box(foot,.38,.18,.50,0,-.09,.05,shoe);
+    hip.userData.knee=knee;
   }
   // Layered clothing is kept within the block silhouette.
   if(c.clothingStyle!=='classic'){
