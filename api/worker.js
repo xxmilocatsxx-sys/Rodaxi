@@ -1,4 +1,5 @@
 const ALLOWED_ORIGINS = new Set([
+  "https://rodaxi.rodaxi.workers.dev",
   "https://infinitymetaverse.xxmilocatsxx.workers.dev",
   "https://infinitymetaverse.pages.dev",
   "https://infinitymetaverses.pages.dev"
